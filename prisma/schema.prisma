@@ -40,9 +40,9 @@ model UserSettings {
   companyName     String?
   industry        String?
   // more information
-  discalimerText  String?
+  disclaimerText  String?
   defaultTags     String[]
-  customerFooter  String?
+  customFooter  String?
   senderName      String?
   senderEmail     String?
 
