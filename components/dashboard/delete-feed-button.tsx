@@ -1,5 +1,5 @@
 "use client";
-import { Trash, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { deleteRssFeed } from "@/actions/rss-feed";

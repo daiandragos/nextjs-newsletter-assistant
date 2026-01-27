@@ -105,7 +105,7 @@ const Hero = () => {
                   <div>
                     <div className="flex items-center gap-2 mb-2">
                       <div className="size-1.5 rounded-full bg-blue-600" />
-                      <span className="text-[10px] font-semibold text-gray-500 dark: text-gray-400 uppercase">
+                      <span className="text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase">
                         Titles
                       </span>
                     </div>

@@ -1,6 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { RssFeedManager } from "@/components/dashboard/rss-feed-manager";
+import { NewsletterGenerator } from "@/components/dashboard/newsletter-generator";
 
 const Dashboard = () => {
   return (
@@ -15,7 +16,9 @@ const Dashboard = () => {
           <div>
             <RssFeedManager />
           </div>
-          <div>{/* <NewsletterGenerator /> */}</div>
+          <div>
+            <NewsletterGenerator />
+          </div>
         </div>
       </div>
     </div>
