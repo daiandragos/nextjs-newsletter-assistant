@@ -13,8 +13,8 @@ Key features include:
 ## **Main Tech Stack**
 
 | Tool             | Description                                                      |
-| ---------------- | ---------------------------------------------------------------- | --- |
-| **Next.js 16**   | Full-stack React framework with App Router and server components |     |
+| ---------------- | ---------------------------------------------------------------- |
+| **Next.js 16**   | Full-stack React framework with App Router and server components |
 | **Tailwind CSS** | Utility-first styling for fast, consistent UI development        |
 | **Shadcn/UI**    | Accessible, composable UI components built on Radix primitives   |
 | **MongoDB**      | Flexible NoSQL database for newsletters, users, and metadata     |
