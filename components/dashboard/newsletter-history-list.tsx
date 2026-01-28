@@ -62,7 +62,7 @@ export function NewsletterHistoryList({
         toast.success("Newsletter deleted successfully");
         setDeletingId(null);
       } catch (error) {
-        console.error("Failed to delete newsletter, error");
+        console.error("Failed to delete newsletter ", error);
         toast.error("Failed to delete newsletter");
         setDeletingId(null);
       }

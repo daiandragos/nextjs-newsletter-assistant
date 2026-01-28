@@ -1,0 +1,117 @@
+import { auth } from "@clerk/nextjs/server";
+import { Crown, SettingsIcon } from "lucide-react";
+import { getCurrentUserSettings } from "@/actions/user-settings";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { PricingCards } from "@/components/dashboard/pricing-cards";
+import { SettingsForm } from "@/components/dashboard/settings-form";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export default async function SettingsPage() {
+  const { userId, has } = await auth();
+
+  if (!userId) {
+    return (
+      <div className="min-h-screen bg-linear-to-b from-white to-gray-50 dark:from-black dark:to-gray-950">
+        <div className="container mx-auto py-12 px-6 lg:px-8">
+          <Card className="transition-all hover:shadow-lg">
+            <CardHeader>
+              <CardTitle className="text-2xl">
+                Authentication Required
+              </CardTitle>
+              <CardDescription className="text-base">
+                Please sign in to access the settings
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  const isPro = await has({ plan: "pro" });
+  const settings = isPro ? await getCurrentUserSettings() : null;
+
+  return (
+    <div className="min-h-screen bg-linear-to-b from-white to-gray-50 dark:from-black dark:to-gray-950">
+      <div className="container mx-auto py-12 px-6 lg:px-8 space-y-12">
+        <PageHeader
+          icon={SettingsIcon}
+          title="settings"
+          description="Configure default settings for your newsletter generation. Those settings will be applied to all newsletters you create."
+        />
+        {!isPro && (
+          <Card className="border-2 border-blue-600 dark:border-blue-500 bg-linear-to-br from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 transition-all hover:shadow-lg">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="inline-flex size-12 items-center justify-center rounded-lg bg-linear-to-br from-blue-600 to-purple-600 text-white">
+                  <Crown className="w-6 h-6" />
+                </div>
+                <div>
+                  <CardTitle className="text-3xl bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    Upgrade to PRO
+                  </CardTitle>
+                  <CardDescription className="text-base mt-1">
+                    Customize the newsletters with persistent settings
+                  </CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="flex flex-col lg:flex-row gap-8 items-start">
+              <div className="space-y-4 flex-1">
+                <p className="text-base font-semibold text-gray-900 dark:text-white">
+                  Pro users can save default settings such as:
+                </p>
+                <ul>
+                  <li className="flex items-start gap-3">
+                    <div className="inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-blue-600 to-purple-600 text-white shrink-0 mt-0.5">
+                      <SettingsIcon className="h-3.5 w-3.5" />
+                    </div>
+                    <span className="text-foreground font-medium">
+                      Newsletter name, description and target audience
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-blue-600 to-purple-600 text-white shrink-0 mt-0.5">
+                      <SettingsIcon className="h-3.5 w-3.5" />
+                    </div>
+                    <span className="text-foreground font-medium">
+                      Brand voice, organization name and industry
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-blue-600 to-purple-600 text-white shrink-0 mt-0.5">
+                      <SettingsIcon className="h-3.5 w-3.5" />
+                    </div>
+                    <span className="text-foreground font-medium">
+                      Custom disclaimers, footers and personal information
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="inline-flex size-6 items-center justify-center rounded-md bg-linear-to-br from-blue-600 to-purple-600 text-white shrink-0 mt-0.5">
+                      <SettingsIcon className="h-3.5 w-3.5" />
+                    </div>
+                    <span className="text-foreground font-medium">
+                      Automatic application to all the generated letters
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="w-full lg:w-auto lg:flex-1">
+                <PricingCards compact />
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {isPro && <SettingsForm initialSettings={settings} />}
+      </div>
+    </div>
+  );
+}
