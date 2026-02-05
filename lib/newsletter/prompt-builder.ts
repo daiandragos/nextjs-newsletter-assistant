@@ -55,14 +55,14 @@ function buildSettingsContext(
   }
 
   // required content
-  if (settings.discalimerText) {
+  if (settings.disclaimerText) {
     settingLines.push(
-      `Required disclaimer text to include at the end: "${settings.discalimerText}"`
+      `Required disclaimer text to include at the end: "${settings.disclaimerText}"`
     );
   }
-  if (settings.customerFooter) {
+  if (settings.customFooter) {
     settingLines.push(
-      `Required footer content to include at the very end: "${settings.customerFooter}"`
+      `Required footer content to include at the very end: "${settings.customFooter}"`
     );
   }
 
@@ -96,14 +96,14 @@ function buildBodyRequirements(params: NewsletterPromptParams): string[] {
   ];
 
   //   integrate disclaimer
-  if (params.settings?.discalimerText) {
+  if (params.settings?.disclaimerText) {
     requirements.push(
       `Near the end, naturally incorporate the required disclaimer text without using labels like "Disclaimer:" or "Note:" - just integrate the text seamlessly`
     );
   }
 
   //   add footer if present
-  if (params.settings?.customerFooter) {
+  if (params.settings?.customFooter) {
     requirements.push(
       `At the very end, include the required footer content without labels like "Footer:" or "Custom Footer:" - just add the content naturally with proper formatting(e.g. add a horizontal rule "---" before the content)`
     );
@@ -114,8 +114,8 @@ function buildBodyRequirements(params: NewsletterPromptParams): string[] {
 
 function buildImportantNotes(params: NewsletterPromptParams): string[] {
   const hasUserInput = params.userInput?.trim();
-  const hasDisclaimer = params.settings?.discalimerText;
-  const hasFooter = params.settings?.customerFooter;
+  const hasDisclaimer = params.settings?.disclaimerText;
+  const hasFooter = params.settings?.customFooter;
 
   const notes = [
     "Use all the newsletter settings provided above to inform the style, tone and content",
